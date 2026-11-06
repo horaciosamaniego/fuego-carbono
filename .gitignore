@@ -1,0 +1,14 @@
+data/raw/
+data/processed/
+outputs/projections/
+outputs/*.rds
+*.tif
+*.hdf
+*.gpkg
+.Rhistory
+.RData
+.Rproj.user/
+nohup.out
+*.log
+data/
+*.zip

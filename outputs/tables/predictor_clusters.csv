@@ -1,0 +1,21 @@
+variable,label,cluster
+bio2,Mean diurnal range,1
+bio4,Temp. seasonality,2
+bio7,Annual temp. range,2
+gHM,Human modification,3
+bio6,Min temp. coldest month,4
+bio1,Annual mean temp.,5
+bio8,Mean temp. wettest qtr,5
+bio11,Mean temp. coldest qtr,5
+bio12,Annual precip.,6
+bio19,Precip. coldest qtr,6
+bio13,Precip. wettest month,6
+bio16,Precip. wettest qtr,6
+bio15,Precip. seasonality,7
+bio14,Precip. driest month,7
+bio17,Precip. driest qtr,7
+bio18,Precip. warmest qtr,7
+bio3,Isothermality,8
+bio5,Max temp. warmest month,9
+bio9,Mean temp. driest qtr,9
+bio10,Mean temp. warmest qtr,9

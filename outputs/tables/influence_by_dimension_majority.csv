@@ -1,0 +1,27 @@
+set,dimension,relative_influence
+full,Diurnal range,2.213980497459415
+reduced,Diurnal range,6.340612813952588
+reduced_alt,Diurnal range,3.369614240264795
+final,Dry-season moisture,13.73763194977931
+full,Dry-season moisture,19.2205277708789
+reduced,Dry-season moisture,7.577048011938551
+reduced_alt,Dry-season moisture,17.513810231497445
+final,Human modification,8.97753658349014
+full,Human modification,4.965160637460904
+reduced,Human modification,7.478365458848466
+reduced_alt,Human modification,5.557018387901522
+final,Temperature seasonality,22.619536217904383
+full,Temperature seasonality,11.483664200046128
+reduced,Temperature seasonality,15.99832809459829
+reduced_alt,Temperature seasonality,13.93818695567574
+full,Total precipitation,8.833464486096615
+reduced,Total precipitation,11.376822106803578
+reduced_alt,Total precipitation,10.17707613706752
+final,Warm-season heat,52.36555498902388
+full,Warm-season heat,48.39977332034166
+reduced,Warm-season heat,48.543333011856994
+reduced_alt,Warm-season heat,45.374630251009734
+final,Winter temperature,2.2997402598022862
+full,Winter temperature,4.883429087716379
+reduced,Winter temperature,2.685490502001537
+reduced_alt,Winter temperature,4.069663796583253
