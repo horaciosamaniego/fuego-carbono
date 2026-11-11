@@ -1,0 +1,46 @@
+Valid cells after masking to the study area: 321,382  (expected about 316,834)
+
+== training sample: 20,000 cells ==
+Clusters at |r| = 0.8: 9
+  bio2
+  bio4, bio7
+  gHM
+  bio6
+  bio1, bio8, bio11
+  bio12, bio13, bio16, bio19
+  bio14, bio15, bio17, bio18
+  bio3
+  bio5, bio9, bio10
+Most correlated pair within each set (|Spearman r|):
+  full     1.00 (bio10–bio9)
+  reduced  0.77 (bio15–bio12)
+  final    0.71 (bio14–bio5)
+  dropped  0.90 (bio14–bio12)
+Pairs quoted in Methods 2.4:
+  bio12–bio14: r = 0.90
+  bio5–bio3: r = 0.80
+  bio12–bio15: r = -0.77
+  bio1–bio6: r = 0.74
+  gHM with bio1, bio5, bio6: r = 0.59, 0.54, 0.53
+
+== random sample: 50,000 cells ==
+Clusters at |r| = 0.8: 8
+  bio6, bio8, bio11
+  bio12, bio13, bio16, bio19
+  gHM
+  bio1, bio5, bio9, bio10
+  bio4, bio7
+  bio14, bio15, bio17, bio18
+  bio2
+  bio3
+Most correlated pair within each set (|Spearman r|):
+  full     1.00 (bio10–bio9)
+  reduced  0.78 (bio6–bio1)
+  final    0.68 (bio14–bio5)
+  dropped  0.88 (bio14–bio12)
+Pairs quoted in Methods 2.4:
+  bio12–bio14: r = 0.88
+  bio5–bio3: r = 0.84
+  bio12–bio15: r = -0.71
+  bio1–bio6: r = 0.78
+  gHM with bio1, bio5, bio6: r = 0.75, 0.65, 0.63

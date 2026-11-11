@@ -1,4 +1,4 @@
-== 3.4 Present-day irrecoverable carbon at risk (majority rule; main value: reduced_alt, range across the four sets in brackets) ==
+== 3.4 Present-day irrecoverable carbon at risk (majority rule; main value: reduced, range across the three sets in brackets) ==
 Stock, study area: 436.50 Tg C; mean density 20.3 Mg C/ha
 Share of stock inside protected areas: 23.0%
 Expected loss over ~25 yr: 18.61 Tg C [18.61–20.22 Tg C]; share of stock at risk 4.3% [4.3–4.6%]
@@ -19,8 +19,7 @@ Cross-check (any rule): irrecoverable carbon in cells observed to burn in 2001-2
 
 == 3.5 Projected change, 2041-2070 (study area) ==
   full          P: -48% / -59%   expected loss: -18% / -31%   (SSP3-7.0 / SSP5-8.5)
-  reduced       P: -8% / -24%   expected loss: +13% / +0%   (SSP3-7.0 / SSP5-8.5)
-  reduced_alt   P: -51% / -62%   expected loss: -24% / -40%   (SSP3-7.0 / SSP5-8.5)
+  reduced       P: -51% / -62%   expected loss: -24% / -40%   (SSP3-7.0 / SSP5-8.5)
   final         P: +6% / +4%   expected loss: +26% / +27%   (SSP3-7.0 / SSP5-8.5)
 Share of expected loss in La Araucanía, Los Ríos and Los Lagos, present: 44.3%
 Share of expected loss in La Araucanía, Los Ríos and Los Lagos, SSP3-7.0: 65.4%
@@ -28,13 +27,13 @@ Share of expected loss in La Araucanía, Los Ríos and Los Lagos, SSP5-8.5: 66.4
 Inside protected areas (excl. biosphere reserves): change in expected loss -13% / -20% (SSP3-7.0 / SSP5-8.5)
 Outside protected areas: change in expected loss -26% / -43% (SSP3-7.0 / SSP5-8.5)
 
-== 3.6 Ecosystems and protected areas (reduced_alt, majority) ==
+== 3.6 Ecosystems and protected areas (reduced, majority) ==
 Top ecosystems by expected loss (code: share of total loss; share of own stock at risk):
-  21: 50.7%; 9.6%
-  25: 16.8%; 13.9%
-  12: 13.7%; 1.2%
-  24: 7.8%; 6.3%
-  26: 6.9%; 7.6%
+  Subtropical dry forest (21): 50.7%; 9.6%
+  Subtropical grassland & shrubland (25): 16.8%; 13.9%
+  Temperate oceanic forest (12): 13.7%; 1.2%
+  Subtropical mountain forest (24): 7.8%; 6.3%
+  Subtropical montane grassland & shrubland (26): 6.9%; 7.6%
 Biosphere reserves (reported separately): stock 183.60 Tg C, expected loss 5.02 Tg C (2.7% of stock)
 Expected loss by designation:
   Reserva de la Biófera                   5.02 Tg C (1.22 Mg C/ha; SSP5-8.5 -23%)
@@ -47,14 +46,14 @@ Expected loss by designation:
   Bien Nacional Protegido                  0.01 Tg C (0.14 Mg C/ha; SSP5-8.5 +58%)
   Monumento Natural                        0.00 Tg C (0.33 Mg C/ha; SSP5-8.5 -40%)
 Table 5 (ten units with the largest expected loss, excluding biosphere reserves; range across sets in brackets):
-   1. Pumalín Douglas Tompkins | Parque Nacional | Los Lagos | 402100 ha | stock 20.26 Tg C | loss 0.35 Tg C [0.31–0.36] | 0.87 Mg C/ha | SSP5-8.5 -26%
-   2. Santuario Parque Pumalin | Conservación Privada y Comunitaria / Santuario de la Naturaleza | Los Lagos | 292200 ha | stock 15.13 Tg C | loss 0.28 Tg C [0.24–0.30] | 0.97 Mg C/ha | SSP5-8.5 -27%
+   1. Pumalín Douglas Tompkins | Parque Nacional | Los Lagos | 402100 ha | stock 20.26 Tg C | loss 0.35 Tg C [0.31–0.35] | 0.87 Mg C/ha | SSP5-8.5 -26%
+   2. Santuario Parque Pumalin | Conservación Privada y Comunitaria / Santuario de la Naturaleza | Los Lagos | 292200 ha | stock 15.13 Tg C | loss 0.28 Tg C [0.24–0.28] | 0.97 Mg C/ha | SSP5-8.5 -27%
    3. Villarrica (RF) | Reserva Forestal | La Araucanía | 44390 ha | stock 2.92 Tg C | loss 0.27 Tg C [0.13–0.27] | 5.98 Mg C/ha | SSP5-8.5 -61%
    4. Conguillío | Parque Nacional | La Araucanía | 58630 ha | stock 1.85 Tg C | loss 0.24 Tg C [0.10–0.24] | 4.03 Mg C/ha | SSP5-8.5 -47%
    5. Vicente Pérez Rosales | Parque Nacional | Los Lagos | 252300 ha | stock 16.35 Tg C | loss 0.11 Tg C [0.11–0.25] | 0.43 Mg C/ha | SSP5-8.5 +9%
-   6. Alhue | Paisaje de Conservación | Libertador General Bernardo O'Higgins; Metropolitana de Santiago | 84350 ha | stock 0.70 Tg C | loss 0.11 Tg C [0.09–0.12] | 1.27 Mg C/ha | SSP5-8.5 -64%
+   6. Alhue | Paisaje de Conservación | Libertador General Bernardo O'Higgins; Metropolitana de Santiago | 84350 ha | stock 0.70 Tg C | loss 0.11 Tg C [0.09–0.11] | 1.27 Mg C/ha | SSP5-8.5 -64%
    7. China Muerta | Reserva Forestal | La Araucanía | 8529 ha | stock 0.54 Tg C | loss 0.10 Tg C [0.03–0.10] | 11.88 Mg C/ha | SSP5-8.5 -66%
-   8. Villarrica (PN) | Parque Nacional | La Araucanía; Los Ríos | 53280 ha | stock 2.19 Tg C | loss 0.10 Tg C [0.08–0.13] | 1.86 Mg C/ha | SSP5-8.5 -7%
+   8. Villarrica (PN) | Parque Nacional | La Araucanía; Los Ríos | 53280 ha | stock 2.19 Tg C | loss 0.10 Tg C [0.09–0.13] | 1.86 Mg C/ha | SSP5-8.5 -7%
    9. Corcovado | Parque Nacional | Los Lagos | 318200 ha | stock 13.38 Tg C | loss 0.08 Tg C [0.07–0.18] | 0.26 Mg C/ha | SSP5-8.5 +164%
   10. Malleco | Reserva Forestal | Biobío; La Araucanía | 16100 ha | stock 1.05 Tg C | loss 0.08 Tg C [0.04–0.08] | 4.95 Mg C/ha | SSP5-8.5 -39%
 Ten units with the largest expected loss per hectare:
