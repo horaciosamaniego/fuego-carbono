@@ -11,7 +11,12 @@ source("R/00_config.R")
 source("R/00_pa_helpers.R")
 suppressPackageStartupMessages({ library(terra); library(sf) })
 
-sets    <- c("full", "reduced", "reduced_alt", "final")
+# Predictor sets reported in the paper (the earlier "reduced" set, bio5/bio14, is no longer used).
+# Code names stay as the files are named; set_label gives the names used in the paper.
+sets      <- c("full", "reduced_alt", "final")
+set_label <- c(full = "full", reduced_alt = "reduced", final = "final")
+lab       <- function(s) unname(set_label[as.character(s)])
+n_sets_w  <- c("one", "two", "three", "four", "five")[length(sets)]
 map_set <- "reduced_alt"
 rule    <- "majority"
 ssps    <- c(ssp370 = "SSP3-7.0", ssp585 = "SSP5-8.5")
@@ -33,8 +38,8 @@ row <- function(s, name) reg[[s]][reg[[s]]$name == name, ]
 SA  <- "Study area"; IN <- "Inside protected areas (excl. biosphere reserves)"; OUT <- "Outside protected areas"
 
 # ---- 3.4 Present-day carbon at risk -----------------------------------------------------------
-say("== 3.4 Present-day irrecoverable carbon at risk (", rule, " rule; main value: ", map_set,
-    ", range across the four sets in brackets) ==")
+say("== 3.4 Present-day irrecoverable carbon at risk (", rule, " rule; main value: ", lab(map_set),
+    ", range across the ", n_sets_w, " sets in brackets) ==")
 m <- row(map_set, SA)
 say("Stock, study area: ", tg(m$stock_MgC), "; mean density ", sprintf("%.1f", m$density_MgC_ha), " Mg C/ha")
 say("Share of stock inside protected areas: ", pct(row(map_set, IN)$stock_MgC / m$stock_MgC))
@@ -78,7 +83,7 @@ say("")
 say("== 3.5 Projected change, 2041-2070 (study area) ==")
 for (s in sets) {
   x <- row(s, SA)
-  say(sprintf("  %-12s  P: %+.0f%% / %+.0f%%   expected loss: %+.0f%% / %+.0f%%   (SSP3-7.0 / SSP5-8.5)", s,
+  say(sprintf("  %-12s  P: %+.0f%% / %+.0f%%   expected loss: %+.0f%% / %+.0f%%   (SSP3-7.0 / SSP5-8.5)", lab(s),
               100 * (x$p25_ssp370 / x$p25_present - 1), 100 * (x$p25_ssp585 / x$p25_present - 1),
               x$change_ssp370_pct, x$change_ssp585_pct))
 }
@@ -98,7 +103,7 @@ for (w in c(IN, OUT)) {
 
 # ---- 3.6 Ecosystems and protected areas ---------------------------------------------------------
 say("")
-say("== 3.6 Ecosystems and protected areas (", map_set, ", ", rule, ") ==")
+say("== 3.6 Ecosystems and protected areas (", lab(map_set), ", ", rule, ") ==")
 eco <- read_set("ecosystems", map_set)
 eco <- eco[order(-eco$loss_present_MgC), ]
 eco$share <- eco$loss_present_MgC / sum(eco$loss_present_MgC)

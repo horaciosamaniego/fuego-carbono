@@ -1,5 +1,6 @@
 # 05_figures.R
-# Main-text figures 1-6 (see manuscript/figures_plan.md), numbered in order of citation.
+# Main-text figures 2-7 of the paper (Figure 1, the workflow, comes from R/fig_workflow.py).
+# File and selector numbers below are the original 1-6: file figN_* is paper Figure N+1.
 #   Fig 1  Observed fire: burned fraction map + burned share by latitude
 #   Fig 2  Present-day exposure: fire probability, irrecoverable carbon, expected loss, calibration
 #   Fig 3  Drivers: relative influence by climate dimension (4 sets) + partial dependence
@@ -14,6 +15,8 @@
 #
 # Run from the repository root:  source("R/05_figures.R")   (all figures)
 #   only some:  figs <- c(3, 4); source("R/05_figures.R")   or   Rscript R/05_figures.R 3 4
+#   any rule (SI): Rscript R/05_figures.R any 2 3 4 5   or   fig_rule <- "any"; source(...)
+#                  -> files get the suffix _any (e.g. fig2_present_exposure_any.png)
 # Needs: terra, sf, ggplot2, tidyterra, patchwork, gbm, readr
 
 source("R/00_config.R")
@@ -27,9 +30,16 @@ fig_dir <- file.path(path_out, "figures")
 tab_dir <- file.path(path_out, "tables")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
-sets     <- c("full", "reduced", "reduced_alt", "final")
+# Predictor sets reported in the paper (the earlier "reduced" set, bio5/bio14, is no longer used).
+# Code names stay as the files are named; set_label gives the names used in the paper.
+sets      <- c("full", "reduced_alt", "final")
+set_label <- c(full = "full", reduced_alt = "reduced", final = "final")
+lab       <- function(s) unname(set_label[as.character(s)])
+n_sets_w  <- c("one", "two", "three", "four", "five")[length(sets)]
 map_set  <- "reduced_alt"
-rule     <- "majority"
+args_all <- commandArgs(trailingOnly = TRUE)
+rule     <- if (exists("fig_rule")) fig_rule else if ("any" %in% args_all) "any" else "majority"
+sfx      <- if (rule == "majority") "" else paste0("_", rule)
 ssps     <- c("ssp370", "ssp585")
 ssp_lab  <- c(ssp370 = "SSP3-7.0", ssp585 = "SSP5-8.5")
 proj_dir <- function(s) file.path(path_proc, "projections", s)
@@ -55,6 +65,7 @@ theme_map <- theme_fuego + theme(axis.title = element_blank(),
 theme_set(theme_fuego)
 
 save_fig <- function(p, name, w, h) {
+  name <- paste0(name, sfx)
   ggsave(file.path(fig_dir, paste0(name, ".pdf")), p, width = w, height = h, device = cairo_pdf)
   ggsave(file.path(fig_dir, paste0(name, ".png")), p, width = w, height = h, dpi = 300, bg = "white")
   message("Saved ", name)
@@ -66,11 +77,11 @@ need <- function(f) { if (!file.exists(f)) stop("Missing ", f, call. = FALSE); f
 # From a terminal:     Rscript R/05_figures.R 3 4
 # With nothing set, all six figures are built.
 if (!exists("figs") || is.null(figs)) {
-  args <- commandArgs(trailingOnly = TRUE)
+  args <- setdiff(args_all, c("any", "majority"))
   figs <- if (length(args) > 0) as.integer(args) else 1:6
 }
 want <- function(n) n %in% figs
-message("Building figures: ", paste(figs, collapse = ", "))
+message("Building figures: ", paste(figs, collapse = ", "), " (", rule, " rule)")
 
 # ---- Shared layers ---------------------------------------------------------------------------
 sa      <- st_read(need(file.path(path_raw, "boundaries", "study_area.gpkg")), quiet = TRUE)
@@ -219,6 +230,14 @@ if (want(2)) {
   f2a <- map_panel(p_now, seq_scale(ramp_fire, c(0, lim_p)), "Present-day fire probability",
                    "P (burn at least once in 25 yr)")
 
+  # Panel shape of the maps (coord_sf, expand = FALSE): height / width of the raster extent,
+  # stretched by 1 / cos(mid-latitude) for lon/lat data, as coord_sf draws it.
+  # Panel d gets the same aspect ratio and y limits, so all four panels are the same size
+  # and its latitudes line up with the maps.
+  map_ext <- as.list(ext(p_now))
+  map_asp <- (map_ext$ymax - map_ext$ymin) / (map_ext$xmax - map_ext$xmin)
+  if (is.lonlat(p_now)) map_asp <- map_asp / cos(mean(c(map_ext$ymin, map_ext$ymax)) * pi / 180)
+
   cal <- do.call(rbind, lapply(sets, function(s) {
     x <- readr::read_csv(need(file.path(tab_dir, paste0("calibration_latitude_", rule, "_", s, ".csv"))),
                          show_col_types = FALSE)
@@ -230,7 +249,7 @@ if (want(2)) {
   obs_c <- unique(cal[, c("lat_band", "observed")])
   obs_c <- obs_c[order(obs_c$lat_band), ]
 
-  # Observed and the four predicted series in one legend: observed first, in black
+  # Observed and the predicted series in one legend: observed first, in black
   cal_long <- rbind(
     data.frame(series = "Observed", lat_band = obs_c$lat_band, share = obs_c$observed),
     data.frame(series = as.character(cal$set), lat_band = cal$lat_band, share = cal$predicted))
@@ -245,26 +264,33 @@ if (want(2)) {
                               linewidth = series, group = series)) +
     geom_path() +
     geom_point(size = 1.6) +
-    scale_colour_manual(values = cal_cols, name = NULL) +
-    scale_shape_manual(values = cal_shapes, name = NULL) +
-    scale_linewidth_manual(values = cal_width, name = NULL) +
-    scale_y_continuous(limits = c(st_bbox(sa)$ymin, st_bbox(sa)$ymax), expand = c(0, 0),
+    scale_colour_manual(values = cal_cols, name = NULL, labels = c(Observed = "Observed", set_label)) +
+    scale_shape_manual(values = cal_shapes, name = NULL, labels = c(Observed = "Observed", set_label)) +
+    scale_linewidth_manual(values = cal_width, name = NULL, labels = c(Observed = "Observed", set_label)) +
+    scale_y_continuous(limits = c(map_ext$ymin, map_ext$ymax), expand = c(0, 0),
                        labels = function(y) paste0(abs(y), "°S")) +
     labs(title = "Calibration by latitude", x = "Share of cells burned, 2001–2025", y = NULL) +
     guides(colour = guide_legend(ncol = 2), shape = guide_legend(ncol = 2),
-           linewidth = guide_legend(ncol = 2))
+           linewidth = guide_legend(ncol = 2)) +
+    theme(aspect.ratio = map_asp)          # same panel shape as the maps
   if (have_carbon) {
     loss_now <- p_now * c1                                    # expected loss density over ~25 yr
     f2b <- map_panel(c1, seq_scale(ramp_carbon, c(0, signif(quantile(values(c1, na.rm = TRUE), 0.99), 2))),
                      "Irrecoverable carbon", "Mg C ha\u207b\u00b9")
     f2c <- map_panel(loss_now, seq_scale(ramp_loss, c(0, signif(quantile(values(loss_now, na.rm = TRUE), 0.99), 2))),
                      "Expected loss", "Mg C ha\u207b\u00b9 (25 yr)")
-    fig2 <- (f2a | f2b | f2c | f2d) + plot_layout(widths = c(1, 1, 1, 1.15)) +
+    # Lock every map to exactly the raster extent, so the outlines (regions, SNASPE) cannot
+    # widen a panel; with panel d's aspect.ratio = map_asp, all four panels are then identical.
+    lock <- function(p) suppressMessages(
+      p + coord_sf(xlim = c(map_ext$xmin, map_ext$xmax), ylim = c(map_ext$ymin, map_ext$ymax),
+                   expand = FALSE))
+    f2a <- lock(f2a); f2b <- lock(f2b); f2c <- lock(f2c)
+    fig2 <- (f2a | f2b | f2c | f2d) + plot_layout(widths = c(1, 1, 1, 1)) +
       plot_annotation(tag_levels = "a")
     save_fig(fig2, "fig2_present_exposure", 7.5, 7)
   } else {
     message("Figure 2: carbon layer not found, so panels b-c are left out (run 00_get_carbon.R).")
-    fig2 <- (f2a | f2d) + plot_layout(widths = c(1.2, 1)) + plot_annotation(tag_levels = "a")
+    fig2 <- (f2a | f2d) + plot_layout(widths = c(1, 1)) + plot_annotation(tag_levels = "a")
     save_fig(fig2, "fig2_present_exposure", 5, 7)
   }
 }
@@ -299,11 +325,11 @@ if (want(3)) {
 
   f3a <- ggplot(by_dim, aes(x = relative_influence, y = dimension, fill = set)) +
     geom_col(position = position_dodge(width = 0.8), width = 0.75) +
-    scale_fill_manual(values = set_cols, name = "Predictor set") +
+    scale_fill_manual(values = set_cols, name = "Predictor set", labels = set_label) +
     labs(title = "Relative influence by climate dimension", x = "Relative influence (%)", y = NULL) +
     guides(fill = guide_legend(nrow = 1))
 
-  # Partial dependence (reduced_alt), on the corrected-probability scale,
+  # Partial dependence (map set), on the corrected-probability scale,
   # with present and SSP5-8.5 (GCM mean) distributions of each predictor
   var_label <- c(
     bio1 = "Annual mean temperature (°C)", bio2 = "Mean diurnal range (°C)",
@@ -364,17 +390,18 @@ if (want(4)) {
   f4_maps <- lapply(ssps, function(s)
     map_panel(chg[[s]], div_scale(lim_c), ssp_lab[[s]], "Change in P\n(percentage points)", FALSE))
 
-  # Agreement among the four sets: % of sets projecting an increase
-  # (0% = all four project a decrease ... 100% = all four project an increase)
+  # Agreement among the sets: number of sets projecting an increase (0 = all decrease ... n = all increase)
+  n_s <- length(sets)
   agree <- lapply(ssps, function(s) {
     inc <- lapply(sets, function(k) (p_rast(k, paste0(s, "_mean")) - p_rast(k)) > 0)
-    a <- sum(rast(inc)) * (100 / length(sets))
-    as.factor(a)                                      # discrete classes: 0, 25, 50, 75, 100
+    as.factor(sum(rast(inc)))                         # discrete classes 0 ... n_s
   })
   names(agree) <- ssps
-  agree_lv  <- c("0", "25", "50", "75", "100")
-  agree_lab <- c("0% (all decrease)", "25%", "50% (sets split)", "75%", "100% (all increase)")
-  agree_scale <- scale_fill_manual(values = setNames(ramp_div, agree_lv), limits = agree_lv,
+  agree_lv  <- as.character(0:n_s)
+  agree_lab <- paste(agree_lv, "of", n_s)
+  agree_lab[1] <- paste0(agree_lab[1], " (all decrease)"); agree_lab[n_s + 1] <- paste0(agree_lab[n_s + 1], " (all increase)")
+  agree_col <- if (n_s == 3) ramp_div[c(1, 2, 4, 5)] else colorRampPalette(ramp_div)(n_s + 1)
+  agree_scale <- scale_fill_manual(values = setNames(agree_col, agree_lv), limits = agree_lv,
                                    labels = agree_lab, drop = FALSE, na.translate = FALSE)
   f4_agree <- lapply(ssps, function(s)
     map_panel(agree[[s]], agree_scale, paste0("Agreement, ", ssp_lab[[s]]),
@@ -395,6 +422,7 @@ if (want(4)) {
     geom_text(aes(label = sprintf("%+.0f%%", pct)), size = 2) +
     facet_wrap(~ ssp) +
     scale_fill_gradientn(colours = ramp_div, limits = c(-lim_h, lim_h), name = "Change in P (pp)") +
+    scale_x_discrete(labels = set_label) +
     labs(title = "Change by latitude band (cells: % change)", x = "Predictor set", y = NULL) +
     theme(panel.grid = element_blank())
   fig4 <- (wrap_plots(c(f4_maps, f4_agree), nrow = 1) / f4e) +
@@ -431,8 +459,8 @@ if (want(5)) {
       geom_hline(yintercept = 0, colour = "grey80") + geom_vline(xintercept = 0, colour = "grey80") +
       geom_point(aes(colour = set, shape = set), size = 2.4) +
       geom_text(aes(label = ssp), size = 1.8, vjust = -1.2, colour = "grey30") +
-      scale_colour_manual(values = set_cols, name = "Predictor set") +
-      scale_shape_manual(values = set_shapes, name = "Predictor set") +
+      scale_colour_manual(values = set_cols, name = "Predictor set", labels = set_label) +
+      scale_shape_manual(values = set_shapes, name = "Predictor set", labels = set_label) +
       coord_equal(xlim = rng, ylim = rng) +
       labs(title = "Carbon-weighted vs area-weighted change",
            x = "Change in mean fire probability (%)", y = "Change in expected carbon loss (%)")
@@ -512,7 +540,7 @@ if (want(6)) {
            y = "Expected loss (Mg C ha⁻¹, 25 yr)")
 
     fig6 <- ((f6a | f6d) / (f6b | f6c)) + plot_annotation(tag_levels = "a",
-      caption = paste0("Bars: ", map_set, " set; whiskers: range across the four predictor sets."))
+      caption = paste0("Bars: ", lab(map_set), " set; whiskers: range across the ", n_sets_w, " predictor sets."))
     save_fig(fig6, "fig6_ecosystems_protected_areas", 7.5, 7)
   } else {
     message("Figure 6 skipped: run 04_carbon.R first (needs appendix_ecosystems_* and appendix_pa_units_*).")

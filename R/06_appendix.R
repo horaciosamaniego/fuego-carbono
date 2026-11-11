@@ -5,7 +5,7 @@
 # Tables whose inputs are missing are skipped with a message (e.g. the carbon
 # tables until 04_carbon.R has run).
 #
-# Short carbon tables (S6-S8) show the reduced_alt set and the majority rule;
+# Short carbon tables (S6-S8) show the map set (reduced_alt in code, 'reduced' in the paper) and the majority rule;
 # the workbook holds every predictor set and both rules.
 #
 # Run from the repository root:  source("R/06_appendix.R")
@@ -15,7 +15,12 @@ source("R/00_config.R")
 source("R/00_pa_helpers.R")
 suppressPackageStartupMessages({ library(knitr) })
 
-sets     <- c("full", "reduced", "reduced_alt", "final")
+# Predictor sets reported in the paper (the earlier "reduced" set, bio5/bio14, is no longer used).
+# Code names stay as the files are named; set_label gives the names used in the paper.
+sets      <- c("full", "reduced_alt", "final")
+set_label <- c(full = "full", reduced_alt = "reduced", final = "final")
+lab       <- function(s) unname(set_label[as.character(s)])
+n_sets_w  <- c("one", "two", "three", "four", "five")[length(sets)]
 rules    <- names(burn_rules)
 map_set  <- "reduced_alt"
 tab_dir  <- file.path(path_out, "tables")
@@ -60,7 +65,7 @@ pred <- data.frame(
             "mm", "mm", "mm", "%", "mm", "mm", "mm", "mm", "0–1"),
   check.names = FALSE)
 pred$Sets <- vapply(pred$Variable, function(v)
-  paste(sets[vapply(sets, function(s) v %in% predictor_sets[[s]], logical(1))], collapse = ", "), "")
+  paste(lab(sets[vapply(sets, function(s) v %in% predictor_sets[[s]], logical(1))]), collapse = ", "), "")
 add_md("Table S2. Candidate predictors and the predictor sets that include them.", pred)
 
 # ---- Table S3. Selected tuning settings (from the fitted models) -----------------------------
@@ -71,7 +76,7 @@ for (s in sets) for (r in rules) {
   m  <- readRDS(f)
   cv <- rd("cv_metrics_", r, "_", s)
   tun[[length(tun) + 1]] <- data.frame(
-    Set = s, Rule = r, Predictors = length(predictor_sets[[s]]),
+    Set = lab(s), Rule = r, Predictors = length(predictor_sets[[s]]),
     `Tree complexity` = m$gbm.call$tree.complexity, `Learning rate` = format(m$gbm.call$learning.rate, scientific = FALSE),
     Trees = m$gbm.call$best.trees,
     AUC = if (!is.null(cv)) sprintf("%.3f ± %.3f", mean(cv$auc), sd(cv$auc)) else NA,
@@ -97,7 +102,7 @@ if (file.exists(train_f) && !is.null(cvs)) {
   s4 <- data.frame(Fold = s4$fold, `Mean latitude` = sprintf("%.1f°S", -s4$lat),
                    `Burned share (majority)` = round(s4$burned, 2),
                    `AUC range across sets (majority)` = s4$auc, check.names = FALSE)
-  add_md("Table S4. Spatial folds: mean latitude, share of burned training cells, and AUC range across the four predictor sets.", s4)
+  add_md(paste0("Table S4. Spatial folds: mean latitude, share of burned training cells, and AUC range across the ", n_sets_w, " predictor sets."), s4)
   sheet[["S4_cv_by_fold"]] <- cvs
 } else skip("Table S4", "train_table.csv or cv_metrics_* missing")
 
@@ -105,12 +110,15 @@ if (file.exists(train_f) && !is.null(cvs)) {
 cal <- stack_sets("calibration_latitude"); if (!is.null(cal)) sheet[["calibration_by_latitude"]] <- cal
 ri  <- stack_sets("relative_influence");   if (!is.null(ri))  sheet[["relative_influence"]]      <- ri
 cb  <- rd("change_by_band_majority");      if (!is.null(cb))  sheet[["change_by_band_majority"]] <- cb
+gs  <- rd("gcm_spread");                   if (!is.null(gs))  sheet[["S11_gcm_spread"]]          <- gs   # from 05d_diagnostics.R
+br  <- rd("brier_scores");                 if (!is.null(br))  sheet[["brier_scores"]]            <- br   # from 05d_diagnostics.R
 
 # ---- Table S5. Predictor-set comparison (from 04_carbon.R) -----------------------------------
 cmp <- rd("appendix_predictor_set_comparison")
-if (!is.null(cmp)) {
+if (!is.null(cmp)) cmp <- cmp[cmp$set %in% sets, ]
+if (!is.null(cmp) && nrow(cmp)) {
   s5 <- data.frame(
-    Set = cmp$set, Rule = cmp$rule, Predictors = cmp$n_predictors,
+    Set = lab(cmp$set), Rule = cmp$rule, Predictors = cmp$n_predictors,
     AUC = sprintf("%.3f ± %.3f", cmp$auc_mean, cmp$auc_sd),
     `Top predictors` = cmp$top_predictors, `gHM (%)` = round(cmp$gHM_influence_pct, 1),
     `Stock (Tg C)` = round(cmp$stock_MgC / 1e6, 1),
@@ -143,8 +151,8 @@ carbon_tabs <- list(
   S9_pa_units     = list(level = "pa_units",   id = c("nombre_ap", "designacio", "region"), title = NULL),
   S10_comunas     = list(level = "comunas",    id = c("Comuna", "Provincia", "Region"), title = NULL))
 
-note_carbon <- paste("Reduced_alt set, majority rule. Expected loss over ~25 years, an upper bound;",
-                     "future changes describe a climate-only scenario. All sets and rules: workbook.")
+note_carbon <- paste0(tools::toTitleCase(lab(map_set)), " set, majority rule. ", paste("Expected loss over ~25 years, an upper bound;",
+                     "future changes describe a climate-only scenario. All sets and rules: workbook."))
 for (nm in names(carbon_tabs)) {
   ct  <- carbon_tabs[[nm]]
   all <- stack_sets(paste0("appendix_", ct$level))
@@ -166,6 +174,7 @@ if (length(sheet)) {
     message("Workbook skipped: install.packages('writexl')")
   } else {
     xl <- file.path(app_dir, "appendix_tables.xlsx")
+    sheet <- lapply(sheet, function(x) { if ("set" %in% names(x)) x$set <- lab(x$set); x })
     writexl::write_xlsx(sheet, xl)
     message("Wrote ", xl, " (sheets: ", paste(names(sheet), collapse = ", "), ")")
   }

@@ -24,9 +24,18 @@ rank_units <- function(pu, id_cols = c("set")) {
 
 # ---- Ecosystem names (decoded from the CI layer-building script; see ecosystem_legend.csv) ----
 eco_legend_f <- file.path("data", "raw", "noon2022", "ecosystem_legend.csv")
-eco_legend <- if (file.exists(eco_legend_f)) read.csv(eco_legend_f, stringsAsFactors = FALSE) else NULL
+eco_legend <- NULL
+if (file.exists(eco_legend_f) && file.size(eco_legend_f) > 0) {
+  eco_legend <- tryCatch(read.csv(eco_legend_f, stringsAsFactors = FALSE), error = function(e) NULL)
+}
+if (is.null(eco_legend) || !all(c("ecosystem_code", "ecosystem_name") %in% names(eco_legend))) {
+  warning("Ecosystem legend missing or unreadable (", eco_legend_f, "): ecosystems shown as codes.",
+          call. = FALSE)
+  eco_legend <- NULL
+}
 eco_name <- function(code) {
   if (is.null(eco_legend)) return(as.character(code))
   n <- eco_legend$ecosystem_name[match(code, eco_legend$ecosystem_code)]
   ifelse(is.na(n), paste("Class", code), n)
 }
+
