@@ -75,12 +75,12 @@ Rscript R/04_carbon.R
 # 5. figures, diagnostics, appendix, numbers for the text
 Rscript R/05_figures.R              # main-text Figures 2–7 (files fig1_* … fig6_*)
 Rscript R/05_figures.R any 2 3 4 5  # Figure S7 (any rule; files *_any)
-Rscript R/05b_fig_collinearity.R    # Figure S3
+Rscript R/05b_fig_collinearity.R    # Figure S2
 Rscript R/05c_collinearity_check.R  # collinearity numbers (Methods 2.4)
 Rscript R/05d_diagnostics.R         # Brier skill, GCM spread
 Rscript R/05e_extrapolation.R       # MESS (SI S1.9)
 Rscript R/05f_attribution.R         # one-predictor-at-a-time attribution (SI S1.7)
-Rscript R/05g_figures_si.R          # Figures S2, S4, S5, S6
+Rscript R/05g_figures_si.R          # Figures S3, S4, S5, S6
 Rscript R/check_burned_area.R       # Figure S1, burned-area quality check
 python3 R/fig_workflow.py           # Figure 1 (workflow); move output to outputs/figures/
 Rscript R/06_appendix.R             # SI tables -> manuscript/appendix_tables.md, outputs/appendix/*.xlsx

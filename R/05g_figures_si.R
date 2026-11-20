@@ -1,9 +1,9 @@
-# 05g_figures_si.R — supplementary figures S2, S4, S5, S6 (paper numbering)
-#   S2  Predictors of the reduced set (present day)                       [selector 3]
+# 05g_figures_si.R — supplementary figures S3, S4, S5, S6 (paper numbering)
+#   S3  Predictors of the reduced set (present day)                       [selector 3]
 #   S4  Spatial cross-validation folds and per-fold AUC by fold latitude  [selector 5]
 #   S5  Present-day probability of burning for the three predictor sets   [selector 6]
 #   S6  Projected change in fire probability for each GCM (reduced set)   [selector 7]
-# Other SI figures: S1 from check_burned_area.R; S3 from 05b_fig_collinearity.R;
+# Other SI figures: S1 from check_burned_area.R; S2 from 05b_fig_collinearity.R;
 #                   S7 (any rule) = Rscript R/05_figures.R any 2 3 4 5
 # Main-text Figure 1 (workflow) comes from R/fig_workflow.py.
 #
@@ -29,10 +29,10 @@ if (3 %in% si) {
   cols <- list(fire = ramp_fire, carbon = ramp_carbon, loss = ramp_loss)
   pl <- lapply(names(lab), function(k)
     map_panel(pres[[k]], seq_scale(cols[[ramp[[k]]]]), lab[[k]], NULL, outlines = FALSE))
-  save_fig(wrap_plots(pl, nrow = 2) + plot_annotation(tag_levels = "a"), "figS2_predictors_reduced", 7.5, 8.5)
+  save_fig(wrap_plots(pl, nrow = 2) + plot_annotation(tag_levels = "a"), "figS3_predictors_reduced", 7.5, 8.5)
 }
 
-# ---- S5. Spatial folds and per-fold AUC -------------------------------------------------------
+# ---- S4. Spatial folds and per-fold AUC -------------------------------------------------------
 if (5 %in% si) {
   tr <- readr::read_csv(need(file.path(path_proc, "train_table.csv")), show_col_types = FALSE)
   xcol <- intersect(c("x", "lon", "longitude"), names(tr))[1]
@@ -63,7 +63,7 @@ if (5 %in% si) {
            "figS4_cv_folds", 7, 6.5)
 }
 
-# ---- S6. Present-day probability for the three sets ------------------------------------------
+# ---- S5. Present-day probability for the three sets ------------------------------------------
 if (6 %in% si) {
   ps  <- lapply(sets, p_rast)
   lim <- signif(max(sapply(ps, function(x) quantile(values(x, na.rm = TRUE), 0.99))), 2)
@@ -73,7 +73,7 @@ if (6 %in% si) {
              theme(legend.position = "bottom"), "figS5_present_probability_sets", 7, 6)
 }
 
-# ---- S7. Change for each GCM (map set) --------------------------------------------------------
+# ---- S6. Change for each GCM (map set) --------------------------------------------------------
 if (7 %in% si) {
   p0 <- p_rast(map_set)
   ch <- list()
