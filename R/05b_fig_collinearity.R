@@ -5,7 +5,7 @@
 # (b) Which predictors enter each of the four sets (rows aligned with a).
 #
 # Input:  data/processed/collinearity_sample.csv (default; run 05c first) or train_table.csv (argument 'training')
-# Output: outputs/figures/figS3_predictor_selection.{pdf,png}
+# Output: outputs/figures/figS2_predictor_selection.{pdf,png}
 #         outputs/tables/predictor_clusters.csv
 # Run:    Rscript R/05b_fig_collinearity.R
 
@@ -97,6 +97,6 @@ pb <- ggplot(mem, aes(set, yi)) +
   theme(panel.grid = element_blank(), plot.title = element_text(face = "bold"))
 
 p <- pa + pb + plot_layout(widths = c(length(ord), length(sets)))
-ggsave(file.path(fig_dir, paste0("figS3_predictor_selection", if (use_random) "" else "_training", ".pdf")), p, width = 10, height = 7, device = cairo_pdf)
-ggsave(file.path(fig_dir, paste0("figS3_predictor_selection", if (use_random) "" else "_training", ".png")), p, width = 10, height = 7, dpi = 300, bg = "white")
-message("Wrote figS3_predictor_selection.{pdf,png}")
+ggsave(file.path(fig_dir, paste0("figS2_predictor_selection", if (use_random) "" else "_training", ".pdf")), p, width = 10, height = 7, device = cairo_pdf)
+ggsave(file.path(fig_dir, paste0("figS2_predictor_selection", if (use_random) "" else "_training", ".png")), p, width = 10, height = 7, dpi = 300, bg = "white")
+message("Wrote figS2_predictor_selection.{pdf,png}")
