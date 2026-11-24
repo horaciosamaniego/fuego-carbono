@@ -20,19 +20,19 @@ message("Building SI figures: S", paste(si, collapse = ", S"), " (", rule, " rul
 # ---- S3. Predictors of the reduced set --------------------------------------------------------
 if (3 %in% si) {
   pres <- clip(rast(need(file.path(path_proc, "predictors_present.tif"))))
-  lab <- c(bio1 = "Annual mean temperature (°C)", bio2 = "Mean diurnal range (°C)",
+  vlab <- c(bio1 = "Annual mean temperature (°C)", bio2 = "Mean diurnal range (°C)",
            bio3 = "Isothermality", bio4 = "Temperature seasonality",
            bio6 = "Min. temp. coldest month (°C)", bio12 = "Annual precipitation (mm)",
            bio15 = "Precipitation seasonality (CV)", gHM = "Human modification (0–1)")
   ramp <- c(bio1 = "fire", bio2 = "fire", bio3 = "fire", bio4 = "fire", bio6 = "fire",
             bio12 = "carbon", bio15 = "carbon", gHM = "loss")
   cols <- list(fire = ramp_fire, carbon = ramp_carbon, loss = ramp_loss)
-  pl <- lapply(names(lab), function(k)
-    map_panel(pres[[k]], seq_scale(cols[[ramp[[k]]]]), lab[[k]], NULL, outlines = FALSE))
+  pl <- lapply(names(vlab), function(k)
+    map_panel(pres[[k]], seq_scale(cols[[ramp[[k]]]]), vlab[[k]], NULL, outlines = FALSE))
   save_fig(wrap_plots(pl, nrow = 2) + plot_annotation(tag_levels = "a"), "figS3_predictors_reduced", 7.5, 8.5)
 }
 
-# ---- S4. Spatial folds and per-fold AUC -------------------------------------------------------
+# ---- S5. Spatial folds and per-fold AUC -------------------------------------------------------
 if (5 %in% si) {
   tr <- readr::read_csv(need(file.path(path_proc, "train_table.csv")), show_col_types = FALSE)
   xcol <- intersect(c("x", "lon", "longitude"), names(tr))[1]
@@ -63,7 +63,7 @@ if (5 %in% si) {
            "figS4_cv_folds", 7, 6.5)
 }
 
-# ---- S5. Present-day probability for the three sets ------------------------------------------
+# ---- S6. Present-day probability for the three sets ------------------------------------------
 if (6 %in% si) {
   ps  <- lapply(sets, p_rast)
   lim <- signif(max(sapply(ps, function(x) quantile(values(x, na.rm = TRUE), 0.99))), 2)
@@ -73,7 +73,7 @@ if (6 %in% si) {
              theme(legend.position = "bottom"), "figS5_present_probability_sets", 7, 6)
 }
 
-# ---- S6. Change for each GCM (map set) --------------------------------------------------------
+# ---- S7. Change for each GCM (map set) --------------------------------------------------------
 if (7 %in% si) {
   p0 <- p_rast(map_set)
   ch <- list()
