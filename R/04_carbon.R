@@ -34,13 +34,20 @@ library(terra)
 library(sf)
 
 rules    <- names(burn_rules)
-ssps     <- c("ssp370", "ssp585")
+ssps     <- c("ssp126", "ssp370", "ssp585")
 n_years  <- length(fire_years)            # P refers to this window (~25 years)
 tab_dir  <- file.path(path_out, "tables")
 
 # Every predictor set that has projections (run 02_brt.R and 03_project.R for each)
 sets_to_run <- names(predictor_sets)[
   dir.exists(file.path(path_proc, "projections", names(predictor_sets)))]
+# Keep only sets with projections for every scenario (skips sets dropped from the paper)
+has_all <- function(s) all(file.exists(file.path(path_proc, "projections", s,
+  paste0("prob_", rep(rules, each = length(ssps)), "_", ssps, "_mean.tif"))))
+skipped <- sets_to_run[!vapply(sets_to_run, has_all, logical(1))]
+if (length(skipped)) message("Skipping sets without projections for every scenario: ",
+                             paste(skipped, collapse = ", "))
+sets_to_run <- setdiff(sets_to_run, skipped)
 if (length(sets_to_run) == 0) {
   stop("No projections found. Run 02_brt.R and 03_project.R first.", call. = FALSE)
 }
@@ -96,7 +103,7 @@ stock     <- base[["stock"]]
 stock_unc <- base[["stock_unc"]]
 eco       <- base[["eco"]]
 
-force <- FALSE   # TRUE = recompute every set x rule, even if its tables already exist
+if (!exists("force")) force <- FALSE   # TRUE = recompute every set x rule, even if its tables already exist
 
 # Fire probability on the 300 m grid (nearest neighbour keeps the 1 km values)
 p_on_grid <- function(f) {
@@ -337,6 +344,7 @@ cmp <- do.call(rbind, lapply(sets_to_run, function(set) do.call(rbind, lapply(ru
     p25_present = sa_row$p25_present,
     loss_present_MgC = sa_row$loss_present_MgC,
     share_at_risk_present = sa_row$share_at_risk_present,
+    loss_ssp126_MgC = sa_row$loss_ssp126_MgC, change_ssp126_pct = sa_row$change_ssp126_pct,
     loss_ssp370_MgC = sa_row$loss_ssp370_MgC, change_ssp370_pct = sa_row$change_ssp370_pct,
     loss_ssp585_MgC = sa_row$loss_ssp585_MgC, change_ssp585_pct = sa_row$change_ssp585_pct
   )

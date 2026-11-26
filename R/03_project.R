@@ -30,7 +30,7 @@ library(terra)
 library(gbm)
 
 rules    <- names(burn_rules)                 # "majority", "any"
-ssps     <- c("ssp370", "ssp585")
+ssps     <- c("ssp126", "ssp370", "ssp585")
 period   <- "2041-2070"
 proj_dir <- file.path(path_proc, "projections", active_set)   # one folder per predictor set
 message("Predictor set: '", active_set, "'")

@@ -19,7 +19,7 @@ lab       <- function(s) unname(set_label[as.character(s)])
 n_sets_w  <- c("one", "two", "three", "four", "five")[length(sets)]
 map_set <- "reduced_alt"
 rule    <- "majority"
-ssps    <- c(ssp370 = "SSP3-7.0", ssp585 = "SSP5-8.5")
+ssps    <- c(ssp126 = "SSP1-2.6", ssp370 = "SSP3-7.0", ssp585 = "SSP5-8.5")
 tab_dir <- file.path(path_out, "tables")
 
 out <- character(0)
@@ -83,9 +83,10 @@ say("")
 say("== 3.5 Projected change, 2041-2070 (study area) ==")
 for (s in sets) {
   x <- row(s, SA)
-  say(sprintf("  %-12s  P: %+.0f%% / %+.0f%%   expected loss: %+.0f%% / %+.0f%%   (SSP3-7.0 / SSP5-8.5)", lab(s),
-              100 * (x$p25_ssp370 / x$p25_present - 1), 100 * (x$p25_ssp585 / x$p25_present - 1),
-              x$change_ssp370_pct, x$change_ssp585_pct))
+  say(sprintf("  %-12s  P: %+.0f%% / %+.0f%% / %+.0f%%   expected loss: %+.0f%% / %+.0f%% / %+.0f%%   (SSP1-2.6 / SSP3-7.0 / SSP5-8.5)", lab(s),
+              100 * (x$p25_ssp126 / x$p25_present - 1), 100 * (x$p25_ssp370 / x$p25_present - 1),
+              100 * (x$p25_ssp585 / x$p25_present - 1),
+              x$change_ssp126_pct, x$change_ssp370_pct, x$change_ssp585_pct))
 }
 south <- grepl("Los R|Los Lagos|Araucan", r9$name)
 for (p in c("present", names(ssps))) {
@@ -97,8 +98,8 @@ for (p in c("present", names(ssps))) {
 }
 for (w in c(IN, OUT)) {
   x <- row(map_set, w)
-  say(w, ": change in expected loss ", sprintf("%+.0f%% / %+.0f%%", x$change_ssp370_pct, x$change_ssp585_pct),
-      " (SSP3-7.0 / SSP5-8.5)")
+  say(w, ": change in expected loss ", sprintf("%+.0f%% / %+.0f%% / %+.0f%%", x$change_ssp126_pct,
+      x$change_ssp370_pct, x$change_ssp585_pct), " (SSP1-2.6 / SSP3-7.0 / SSP5-8.5)")
 }
 
 # ---- 3.6 Ecosystems and protected areas ---------------------------------------------------------

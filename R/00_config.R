@@ -23,6 +23,7 @@ crs_area <- "+proj=laea +lat_0=-38 +lon_0=-72 +datum=WGS84 +units=m +no_defs"
 # ---- Time windows ---------------------------------------------------------
 fire_years      <- 2001:2025          
 future_periods  <- list(
+  SSP126 = list(model = "CMIP6", period = "2041-2070", ssp = "ssp126"),
   SSP370 = list(model = "CMIP6", period = "2041-2070", ssp = "ssp370"),
   SSP585 = list(model = "CMIP6", period = "2041-2070", ssp = "ssp585")
 )
@@ -49,7 +50,7 @@ predictor_sets <- list(
   final = c("bio5", "bio4", "bio6", "bio14", "gHM")
 )
 
-active_set <- "final"
+if (!exists("active_set")) active_set <- "final"
 
 # ---- Model settings (draft values from earlier analysis; re-tune) ---------
 brt_settings <- list(

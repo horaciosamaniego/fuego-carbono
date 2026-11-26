@@ -17,7 +17,7 @@ library(terra)
 
 server        <- "https://os.unil.cloud.switch.ch/chelsa02/"
 box           <- ext(-76, -67, -48, -27)   # lon -76 to -67, lat -48 to -27 (same box as MODIS)
-ssps          <- c("ssp370", "ssp585")
+ssps          <- c("ssp126", "ssp370", "ssp585")
 future_period <- "2041-2070"
 
 dir_present <- file.path(path_raw, "chelsa")

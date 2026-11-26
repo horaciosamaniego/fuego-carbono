@@ -40,8 +40,8 @@ map_set  <- "reduced_alt"
 args_all <- commandArgs(trailingOnly = TRUE)
 rule     <- if (exists("fig_rule")) fig_rule else if ("any" %in% args_all) "any" else "majority"
 sfx      <- if (rule == "majority") "" else paste0("_", rule)
-ssps     <- c("ssp370", "ssp585")
-ssp_lab  <- c(ssp370 = "SSP3-7.0", ssp585 = "SSP5-8.5")
+ssps     <- c("ssp126", "ssp370", "ssp585")
+ssp_lab  <- c(ssp126 = "SSP1-2.6", ssp370 = "SSP3-7.0", ssp585 = "SSP5-8.5")
 proj_dir <- function(s) file.path(path_proc, "projections", s)
 
 # ---- Palettes (validated categorical order; one-hue sequential ramps; blue-red diverging) ----
@@ -386,7 +386,7 @@ if (want(3)) {
 if (want(4)) {
   chg <- lapply(ssps, function(s) (p_rast(map_set, paste0(s, "_mean")) - p_now) * 100)   # percentage points
   names(chg) <- ssps
-  lim_c <- sym_lim(chg$ssp370, chg$ssp585)
+  lim_c <- do.call(sym_lim, unname(chg))
   f4_maps <- lapply(ssps, function(s)
     map_panel(chg[[s]], div_scale(lim_c), ssp_lab[[s]], "Change in P\n(percentage points)", FALSE))
 
@@ -425,9 +425,9 @@ if (want(4)) {
     scale_x_discrete(labels = set_label) +
     labs(title = "Change by latitude band (cells: % change)", x = "Predictor set", y = NULL) +
     theme(panel.grid = element_blank())
-  fig4 <- (wrap_plots(c(f4_maps, f4_agree), nrow = 1) / f4e) +
-    plot_layout(heights = c(2.2, 1)) + plot_annotation(tag_levels = "a")
-  save_fig(fig4, "fig4_projected_change", 7.5, 9)
+  fig4 <- (wrap_plots(c(f4_maps, f4_agree), nrow = 2) / f4e) +
+    plot_layout(heights = c(4, 1.3)) + plot_annotation(tag_levels = "a")
+  save_fig(fig4, "fig4_projected_change", 7.5, 12)
 }
 
 # =============================================================================================
@@ -437,7 +437,7 @@ if (want(5)) {
   if (have_carbon && all(file.exists(sapply(sets, reg_f)))) {
     dloss <- lapply(ssps, function(s) (p_rast(map_set, paste0(s, "_mean")) - p_now) * c1)
     names(dloss) <- ssps
-    lim_l <- sym_lim(dloss$ssp370, dloss$ssp585)
+    lim_l <- do.call(sym_lim, unname(dloss))
 
     f5cd <- lapply(ssps, function(s)
       map_panel(dloss[[s]], div_scale(lim_l), paste0("Change in loss, ", ssp_lab[[s]]),
@@ -465,9 +465,9 @@ if (want(5)) {
       labs(title = "Carbon-weighted vs area-weighted change",
            x = "Change in mean fire probability (%)", y = "Change in expected carbon loss (%)")
 
-    fig5 <- (f5cd[[1]] | f5cd[[2]] | f5e) + plot_layout(widths = c(1, 1, 1.7)) +
+    fig5 <- (wrap_plots(f5cd, nrow = 1) / f5e) + plot_layout(heights = c(1.4, 1)) +
       plot_annotation(tag_levels = "a")
-    save_fig(fig5, "fig5_carbon_change", 7.5, 6.5)
+    save_fig(fig5, "fig5_carbon_change", 7.5, 10)
   } else {
     message("Figure 5 skipped: run 04_carbon.R first (needs the carbon layer and appendix_regions_* tables).")
   }
@@ -535,7 +535,7 @@ if (want(6)) {
       geom_col(position = position_dodge(width = 0.8), width = 0.75) +
       geom_errorbar(aes(ymin = lo, ymax = hi), position = position_dodge(width = 0.8), width = 0.25,
                     linewidth = 0.3) +
-      scale_fill_manual(values = c(ramp_loss[2], ramp_loss[3], ramp_loss[5]), name = NULL) +
+      scale_fill_manual(values = colorRampPalette(ramp_loss[c(2, 5)])(length(ssps) + 1), name = NULL) +
       labs(title = "Inside vs outside protected areas\n(excl. biosphere reserves)", x = NULL,
            y = "Expected loss (Mg C ha⁻¹, 25 yr)")
 

@@ -84,7 +84,7 @@ if (7 %in% si) {
     s <- sub(" .*", "", k); g <- sub("^[^ ]+ ", "", k)
     map_panel(ch[[k]], div_scale(lim), paste0(g, "\n", ssp_lab[[s]]), "Change in P (percentage points)", FALSE)
   })
-  save_fig(wrap_plots(pl, nrow = 2) + plot_layout(guides = "collect") + plot_annotation(tag_levels = "a") &
+  save_fig(wrap_plots(pl, nrow = length(ssps)) + plot_layout(guides = "collect") + plot_annotation(tag_levels = "a") &
              theme(legend.position = "bottom", plot.title = element_text(size = 7)),
-           "figS6_change_by_gcm", 8, 8.5)
+           "figS6_change_by_gcm", 8, 12)
 }

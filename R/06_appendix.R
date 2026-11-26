@@ -124,6 +124,7 @@ if (!is.null(cmp) && nrow(cmp)) {
     `Stock (Tg C)` = round(cmp$stock_MgC / 1e6, 1),
     `Expected loss, present (Tg C)` = round(cmp$loss_present_MgC / 1e6, 2),
     `Share at risk (%)` = round(100 * cmp$share_at_risk_present, 1),
+    `Change in loss, SSP1-2.6 (%)` = round(cmp$change_ssp126_pct),
     `Change in loss, SSP3-7.0 (%)` = round(cmp$change_ssp370_pct),
     `Change in loss, SSP5-8.5 (%)` = round(cmp$change_ssp585_pct),
     check.names = FALSE)
@@ -140,6 +141,7 @@ compact <- function(x, id_cols) {
              `P (25 yr)` = round(x$p25_present, 3),
              `Expected loss (Tg C)` = round(x$loss_present_MgC / 1e6, 3),
              `Share at risk (%)` = round(100 * x$share_at_risk_present, 1),
+             `Δ loss SSP1-2.6 (%)` = round(x$change_ssp126_pct),
              `Δ loss SSP3-7.0 (%)` = round(x$change_ssp370_pct),
              `Δ loss SSP5-8.5 (%)` = round(x$change_ssp585_pct),
              check.names = FALSE)
@@ -151,6 +153,39 @@ carbon_tabs <- list(
   S9_pa_units     = list(level = "pa_units",   id = c("nombre_ap", "designacio", "region"), title = NULL),
   S10_comunas     = list(level = "comunas",    id = c("Comuna", "Provincia", "Region"), title = NULL))
 
+# ---- Display names for the Markdown tables (the workbook keeps the original names) ----------
+region_short <- c("Región de Valparaíso" = "Valparaíso", "Región Metropolitana de Santiago" = "Metropolitana",
+                  "Región del Libertador Bernardo O'Higgins" = "O'Higgins", "Región del Maule" = "Maule",
+                  "Región de Ñuble" = "Ñuble", "Región del Bío-Bío" = "Biobío",
+                  "Región de La Araucanía" = "La Araucanía", "Región de Los Ríos" = "Los Ríos",
+                  "Región de Los Lagos" = "Los Lagos")
+desig_en <- c("Reserva de la Biófera" = "Biosphere reserve", "Reserva de la Biosfera" = "Biosphere reserve",
+              "Parque Nacional" = "National park", "Reserva Nacional" = "National reserve",
+              "Reserva Forestal" = "Forest reserve", "Monumento Natural" = "Natural monument",
+              "Santuario de la Naturaleza" = "Nature sanctuary",
+              "Conservación Privada y Comunitaria" = "Private and community conservation",
+              "Paisaje de Conservación" = "Conservation landscape",
+              "Bien Nacional Protegido" = "Protected national land")
+relabel <- function(v, map) { out <- unname(map[as.character(v)]); ifelse(is.na(out), as.character(v), out) }
+tidy_rows <- function(x, level) {            # regions north to south, then protected areas, study area last
+  if (level == "regions") {
+    key <- match(x$name, c(names(region_short), "Inside protected areas (excl. biosphere reserves)",
+                           "Outside protected areas"))
+    key[is.na(key)] <- 50; key[x$name == "Study area"] <- 99
+    x <- x[order(key), ]
+    x$name <- relabel(x$name, region_short)
+    x$name[x$name == "Study area"] <- "**Study area**"
+  }
+  if ("designacio" %in% names(x)) x$designacio <- relabel(x$designacio, desig_en)
+  x
+}
+tidy_cols <- function(tab) {
+  nm  <- c(name = "Unit", designacio = "Designation", n_units = "Units", ecosystem_code = "Code")
+  hit <- names(tab) %in% names(nm)
+  names(tab)[hit] <- nm[names(tab)[hit]]
+  tab
+}
+
 note_carbon <- paste0(tools::toTitleCase(lab(map_set)), " set, majority rule. ", paste("Expected loss over ~25 years, an upper bound;",
                      "future changes describe a climate-only scenario. All sets and rules: workbook."))
 for (nm in names(carbon_tabs)) {
@@ -161,8 +196,8 @@ for (nm in names(carbon_tabs)) {
   sheet[[nm]] <- all
   if (!is.null(ct$title)) {
     x <- all[all$set == map_set & all$rule == "majority", ]
-    x <- x[order(-x$loss_present_MgC), ]
-    add_md(ct$title, compact(x, ct$id), note = note_carbon)
+    x <- tidy_rows(x[order(-x$loss_present_MgC), ], ct$level)
+    add_md(ct$title, tidy_cols(compact(x, ct$id)), note = note_carbon)
   }
 }
 

@@ -22,7 +22,7 @@ vars    <- c(paste0("bio", 1:19), "gHM")
 sets    <- list(full    = vars,
                 reduced = c("bio1", "bio2", "bio3", "bio4", "bio6", "bio12", "bio15", "gHM"),  # reduced_alt in code
                 final   = c("bio5", "bio4", "bio6", "bio14", "gHM"))
-ssps    <- c(ssp370 = "SSP3-7.0", ssp585 = "SSP5-8.5")
+ssps    <- c(ssp126 = "SSP1-2.6", ssp370 = "SSP3-7.0", ssp585 = "SSP5-8.5")
 period  <- "2041-2070"
 tab_dir <- file.path(path_out, "tables"); dir.create(tab_dir, FALSE, TRUE)
 
