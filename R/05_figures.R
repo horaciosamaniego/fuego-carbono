@@ -453,19 +453,21 @@ if (want(5)) {
         dL = 100 * (r[[paste0("loss_", s, "_MgC")]] / r$loss_present_MgC - 1))))
     }))
     sc$set <- factor(sc$set, levels = sets)
+    sc$ssp <- factor(sc$ssp, levels = unname(ssp_lab))
     rng <- range(c(sc$dP, sc$dL, 0))
     f5e <- ggplot(sc, aes(x = dP, y = dL)) +
       geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "grey50") +
       geom_hline(yintercept = 0, colour = "grey80") + geom_vline(xintercept = 0, colour = "grey80") +
-      geom_point(aes(colour = set, shape = set), size = 2.4) +
-      geom_text(aes(label = ssp), size = 1.8, vjust = -1.2, colour = "grey30") +
+      geom_path(aes(colour = set, group = set), linewidth = 0.4, alpha = 0.6) +
+      geom_point(aes(colour = set, shape = ssp), size = 2.4) +
       scale_colour_manual(values = set_cols, name = "Predictor set", labels = set_label) +
-      scale_shape_manual(values = set_shapes, name = "Predictor set", labels = set_label) +
+      scale_shape_manual(values = setNames(c(16, 17, 15, 18)[seq_along(ssp_lab)], unname(ssp_lab)), name = "Scenario") +
       coord_equal(xlim = rng, ylim = rng) +
       labs(title = "Carbon-weighted vs area-weighted change",
            x = "Change in mean fire probability (%)", y = "Change in expected carbon loss (%)")
 
-    fig5 <- (wrap_plots(f5cd, nrow = 1) / f5e) + plot_layout(heights = c(1.4, 1)) +
+    fig5 <- ((wrap_plots(f5cd, nrow = 1) + plot_layout(guides = "collect") & theme(legend.position = "bottom")) / f5e) +
+      plot_layout(heights = c(1.6, 1)) +
       plot_annotation(tag_levels = "a")
     save_fig(fig5, "fig5_carbon_change", 7.5, 10)
   } else {
