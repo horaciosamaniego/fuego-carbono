@@ -22,7 +22,7 @@ top = H - 0.10
 
 boxes = {
  0: [("Burned area", "MODIS MCD64A1, 2001–2025\n500 m, monthly"),
-     ("Climate", "CHELSA V2.1, 19 bioclim\n1981–2010; CMIP6 2041–2070\n5 GCMs × SSP3-7.0, SSP5-8.5"),
+     ("Climate", "CHELSA V2.1, 19 bioclim\n1981–2010; CMIP6 2041–2070\n5 GCMs × SSP1-2.6, 3-7.0, 5-8.5"),
      ("Human modification", "gHM v3, 2020"),
      ("Irrecoverable carbon", "Noon et al., 2024 layer, 300 m\n+ ecosystem classes"),
      ("Boundaries", "Regions, comunas,\nprotected areas")],

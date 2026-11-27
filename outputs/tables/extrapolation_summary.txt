@@ -1,12 +1,15 @@
 == MESS < 0 (outside the training data in at least one predictor): share of study-area cells ==
    set       scenario   all cells: mean over GCMs [range]     south of 39°S: mean [range]
    full      present    0.1% [0.1%–0.1%]               0.1% [0.1%–0.1%]
+   full      SSP1-2.6   4.8% [1.5%–7.1%]               0.4% [0.1%–0.7%]
    full      SSP3-7.0   8.1% [3.3%–13.1%]               0.1% [0.1%–0.2%]
    full      SSP5-8.5   11.3% [4.9%–18.2%]               0.2% [0.0%–0.7%]
    reduced   present    0.1% [0.1%–0.1%]               0.1% [0.1%–0.1%]
+   reduced   SSP1-2.6   2.2% [0.8%–5.7%]               0.3% [0.0%–0.6%]
    reduced   SSP3-7.0   2.8% [1.4%–5.9%]               0.1% [0.0%–0.2%]
    reduced   SSP5-8.5   3.3% [1.4%–7.5%]               0.2% [0.0%–0.6%]
    final     present    0.1% [0.1%–0.1%]               0.1% [0.1%–0.1%]
+   final     SSP1-2.6   2.1% [0.6%–3.8%]               0.1% [0.0%–0.4%]
    final     SSP3-7.0   5.7% [2.0%–9.7%]               0.1% [0.0%–0.2%]
    final     SSP5-8.5   7.5% [3.0%–12.8%]               0.0% [0.0%–0.1%]
 
@@ -16,6 +19,9 @@
    final: bio5 94%, bio6 5%, gHM 0% (GFDL-ESM4)
 
 == Univariate: predictors with > 1% of cells outside the training range (mean over GCMs) ==
+   SSP1-2.6  bio5   1.8% of cells (0.0% south of 39°S)
+   SSP1-2.6  bio15  1.1% of cells (0.2% south of 39°S)
+   SSP1-2.6  bio7   1.1% of cells (0.0% south of 39°S)
    SSP3-7.0  bio5   5.0% of cells (0.0% south of 39°S)
    SSP3-7.0  bio11  2.2% of cells (0.0% south of 39°S)
    SSP3-7.0  bio8   2.1% of cells (0.0% south of 39°S)

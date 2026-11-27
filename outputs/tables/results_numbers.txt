@@ -18,14 +18,15 @@ Cross-check (majority rule): irrecoverable carbon in cells observed to burn in 2
 Cross-check (any rule): irrecoverable carbon in cells observed to burn in 2001-2025: 41.74 Tg C
 
 == 3.5 Projected change, 2041-2070 (study area) ==
-  full          P: -48% / -59%   expected loss: -18% / -31%   (SSP3-7.0 / SSP5-8.5)
-  reduced       P: -51% / -62%   expected loss: -24% / -40%   (SSP3-7.0 / SSP5-8.5)
-  final         P: +6% / +4%   expected loss: +26% / +27%   (SSP3-7.0 / SSP5-8.5)
+  full          P: -32% / -48% / -59%   expected loss: -11% / -18% / -31%   (SSP1-2.6 / SSP3-7.0 / SSP5-8.5)
+  reduced       P: -35% / -51% / -62%   expected loss: -15% / -24% / -40%   (SSP1-2.6 / SSP3-7.0 / SSP5-8.5)
+  final         P: +5% / +6% / +4%   expected loss: +15% / +26% / +27%   (SSP1-2.6 / SSP3-7.0 / SSP5-8.5)
 Share of expected loss in La Araucanía, Los Ríos and Los Lagos, present: 44.3%
+Share of expected loss in La Araucanía, Los Ríos and Los Lagos, SSP1-2.6: 56.3%
 Share of expected loss in La Araucanía, Los Ríos and Los Lagos, SSP3-7.0: 65.4%
 Share of expected loss in La Araucanía, Los Ríos and Los Lagos, SSP5-8.5: 66.4%
-Inside protected areas (excl. biosphere reserves): change in expected loss -13% / -20% (SSP3-7.0 / SSP5-8.5)
-Outside protected areas: change in expected loss -26% / -43% (SSP3-7.0 / SSP5-8.5)
+Inside protected areas (excl. biosphere reserves): change in expected loss -11% / -13% / -20% (SSP1-2.6 / SSP3-7.0 / SSP5-8.5)
+Outside protected areas: change in expected loss -16% / -26% / -43% (SSP1-2.6 / SSP3-7.0 / SSP5-8.5)
 
 == 3.6 Ecosystems and protected areas (reduced, majority) ==
 Top ecosystems by expected loss (code: share of total loss; share of own stock at risk):

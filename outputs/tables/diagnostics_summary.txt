@@ -7,20 +7,32 @@
   final    any       Brier 0.1161   BSS 0.199   (prevalence 0.1759, mean P 0.1588)
 
 == Study-area mean P by GCM: ensemble mean [GCM range], change vs present ==
+  full     majority  SSP1-2.6: mean 0.052 (-32%), GCMs 0.033–0.067 (-57% to -12%); lowest UKESM1-0-LL, highest MPI-ESM1-2-HR
   full     majority  SSP3-7.0: mean 0.041 (-47%), GCMs 0.025–0.047 (-67% to -39%); lowest UKESM1-0-LL, highest MRI-ESM2-0
   full     majority  SSP5-8.5: mean 0.032 (-58%), GCMs 0.021–0.039 (-73% to -49%); lowest UKESM1-0-LL, highest IPSL-CM6A-LR
+  reduced  majority  SSP1-2.6: mean 0.050 (-35%), GCMs 0.031–0.067 (-60% to -13%); lowest UKESM1-0-LL, highest MPI-ESM1-2-HR
   reduced  majority  SSP3-7.0: mean 0.038 (-50%), GCMs 0.025–0.043 (-68% to -44%); lowest UKESM1-0-LL, highest MPI-ESM1-2-HR
   reduced  majority  SSP5-8.5: mean 0.029 (-62%), GCMs 0.021–0.036 (-73% to -53%); lowest UKESM1-0-LL, highest IPSL-CM6A-LR
+  final    majority  SSP1-2.6: mean 0.083 (+6%), GCMs 0.080–0.087 (+2% to +11%); lowest IPSL-CM6A-LR, highest UKESM1-0-LL
   final    majority  SSP3-7.0: mean 0.084 (+7%), GCMs 0.080–0.089 (+2% to +14%); lowest MRI-ESM2-0, highest MPI-ESM1-2-HR
   final    majority  SSP5-8.5: mean 0.082 (+5%), GCMs 0.080–0.084 (+2% to +7%); lowest GFDL-ESM4, highest IPSL-CM6A-LR
+  full     any       SSP1-2.6: mean 0.109 (-28%), GCMs 0.071–0.138 (-53% to -9%); lowest UKESM1-0-LL, highest MPI-ESM1-2-HR
   full     any       SSP3-7.0: mean 0.086 (-44%), GCMs 0.052–0.098 (-66% to -35%); lowest UKESM1-0-LL, highest MRI-ESM2-0
   full     any       SSP5-8.5: mean 0.067 (-56%), GCMs 0.041–0.080 (-73% to -47%); lowest UKESM1-0-LL, highest IPSL-CM6A-LR
+  reduced  any       SSP1-2.6: mean 0.109 (-29%), GCMs 0.070–0.142 (-54% to -7%); lowest UKESM1-0-LL, highest MPI-ESM1-2-HR
   reduced  any       SSP3-7.0: mean 0.086 (-44%), GCMs 0.054–0.097 (-65% to -36%); lowest UKESM1-0-LL, highest GFDL-ESM4
   reduced  any       SSP5-8.5: mean 0.066 (-57%), GCMs 0.044–0.080 (-71% to -48%); lowest UKESM1-0-LL, highest IPSL-CM6A-LR
+  final    any       SSP1-2.6: mean 0.159 (+0%), GCMs 0.154–0.162 (-3% to +2%); lowest IPSL-CM6A-LR, highest MPI-ESM1-2-HR
   final    any       SSP3-7.0: mean 0.151 (-5%), GCMs 0.132–0.164 (-17% to +3%); lowest UKESM1-0-LL, highest MPI-ESM1-2-HR
   final    any       SSP5-8.5: mean 0.147 (-8%), GCMs 0.127–0.154 (-20% to -3%); lowest UKESM1-0-LL, highest MPI-ESM1-2-HR
 
 == Sign agreement among GCMs (number projecting a decline / total) ==
+  final    any       SSP1-2.6: 1 of 5 decline
+  full     any       SSP1-2.6: 5 of 5 decline
+  reduced  any       SSP1-2.6: 5 of 5 decline
+  final    majority  SSP1-2.6: 0 of 5 decline
+  full     majority  SSP1-2.6: 5 of 5 decline
+  reduced  majority  SSP1-2.6: 5 of 5 decline
   final    any       SSP3-7.0: 4 of 5 decline
   full     any       SSP3-7.0: 5 of 5 decline
   reduced  any       SSP3-7.0: 5 of 5 decline
