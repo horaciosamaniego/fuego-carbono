@@ -16,3 +16,5 @@ Wiley/
 *.bak*
 *.py
 *~
+manuscript/*.pdf
+fig_*
