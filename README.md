@@ -25,7 +25,7 @@ reported by region, comuna, ecosystem class and protected area (unit and designa
    learning rate, evaluated with 10 spatial (k-means) folds: AUC, TSS, Brier skill, calibration by latitude.
 4. **Probabilities.** Prior correction for the case-control sample, giving P(burn at least once in 25 yr).
 5. **Projections.** Five CMIP6 GCMs (GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0, UKESM1-0-LL)
-   × SSP3-7.0 and SSP5-8.5, 2041–2070; gHM held at 2020 (climate-only scenario). Each GCM is corrected
+   × SSP1-2.6, SSP3-7.0 and SSP5-8.5, 2041–2070; gHM held at 2020 (climate-only scenario). Each GCM is corrected
    before averaging. Extrapolation is checked with MESS.
 6. **Carbon at risk.** Expected loss L = P × C × A on the ~300 m grid of the irrecoverable-carbon layer
    (Noon et al.), summed by region, comuna, ecosystem class and protected area. An upper bound: it
