@@ -1,4 +1,4 @@
-# Where fire puts irrecoverable carbon at risk in central and southern Chile
+# Climate change shifts fire risk toward the irrecoverable carbon of Chile's temperate forests
 
 **Status:** analysis complete; manuscript in preparation (first draft in `manuscript/paper_new.md`).
 Code and outputs will be archived on Zenodo at submission [TODO: DOI].
