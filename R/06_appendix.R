@@ -25,7 +25,7 @@ rules    <- names(burn_rules)
 map_set  <- "reduced_alt"
 tab_dir  <- file.path(path_out, "tables")
 app_dir  <- file.path(path_out, "appendix")
-md_file  <- file.path("manuscript", "appendix_tables.md")
+md_file  <- file.path(app_dir, "appendix_tables.md")   # outputs/appendix/
 dir.create(app_dir, recursive = TRUE, showWarnings = FALSE)
 
 rd <- function(...) {

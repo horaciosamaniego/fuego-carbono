@@ -18,3 +18,7 @@ Wiley/
 *~
 manuscript/*.pdf
 fig_*
+# Kept out of the code repository
+manuscript/
+/fix_*
+/[0-9]*.py
