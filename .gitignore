@@ -13,4 +13,7 @@ nohup.out
 data/
 *.zip
 Wiley/
-*.bak
+*.bak*
+*.py
+*~
+.*
