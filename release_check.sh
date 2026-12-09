@@ -46,7 +46,17 @@ if [ -z "$hist" ]; then ok "nothing found in any commit"; else note "found in pa
 envs=$(git log --all --name-only --format= | grep -E '(^|/)\.env$|credentials|\.Renviron$' | sort -u)
 if [ -z "$envs" ]; then ok "no .env, .Renviron or credentials file ever committed"; else bad "ever committed:"; echo "$envs" | sed 's/^/            /'; fi
 
-echo "6. Content"
+echo "6. What the release archive (and Zenodo) will contain"
+if git ls-files --error-unmatch .gitattributes >/dev/null 2>&1; then ok ".gitattributes committed"; else bad ".gitattributes missing or not committed (export-ignore rules only work once committed)"; fi
+in_arch=$(git archive HEAD | tar -t 2>/dev/null)
+n_ms=$(printf '%s\n' "$in_arch" | grep -c '^manuscript/')
+if [ "$n_ms" -eq 0 ]; then ok "manuscript/ is left out of the archive"; else bad "manuscript/ is in the archive ($n_ms paths)"; fi
+echo "            top level of the archive: $(printf '%s\n' "$in_arch" | cut -d/ -f1 | sort -u | tr '\n' ' ')"
+if git ls-files --error-unmatch manuscript >/dev/null 2>&1 || [ -n "$(git ls-files manuscript | head -1)" ]; then
+  note "manuscript/ is still in the repository: once public, anyone can read it and its history"
+fi
+
+echo "7. Content"
 if grep -q "SSP1-2.6" README.md; then ok "README mentions SSP1-2.6"; else note "README does not mention SSP1-2.6 (scenarios out of date?)"; fi
 n=$(git grep -c -I "TODO" -- README.md R | awk -F: '{s += $2} END {print s + 0}')
 note "$n TODO markers in README.md and R/ (fine if intended)"
