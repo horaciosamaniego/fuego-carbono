@@ -1,0 +1,15 @@
+{
+  "upload_type": "software",
+  "title": "fuego-carbono: code for \"Climate change shifts fire risk toward the irrecoverable carbon of Chile's temperate forests\"",
+  "description": "<p>R code that reproduces every table and figure of the paper, from data download to the final outputs: burned-area response (MODIS MCD64A1, 2001–2025), boosted regression trees for three predictor sets with spatial-block cross-validation, prior-corrected probabilities of burning, projections for five CMIP6 GCMs under SSP1-2.6, SSP3-7.0 and SSP5-8.5 (2041–2070), and expected loss of irrecoverable carbon (L = P × C × A) by region, comuna, ecosystem class and protected area.</p><p>Raw input data are not included; the scripts R/00_get_*.R download them from their original sources (Table S1 of the paper). Figures and tables derived from the irrecoverable-carbon layers of Noon et al. (CC BY-NC 4.0) keep that licence's non-commercial terms.</p>",
+  "creators": [
+    {"name": "Samaniego, Horacio", "affiliation": "Laboratorio de Ecoinformática, Instituto de Conservación, Biodiversidad y Territorio, Universidad Austral de Chile","ORCID": "0000-0002-2485-9827"},
+    {"name": "Padilla, Robert", "affiliation": "Universidad Austral de Chile; Geosoluciones Ambientales Limitada"},
+    {"name": "Corcoran, Derek", "affiliation": "Aarhus University","ORCID": " 0000-0002-0248-6230"},
+    {"name": "Marquet, Pablo A.", "affiliation": "Pontificia Universidad Católica de Chile; Santa Fe Institute","ORCID": " 0000-0001-6369-9339"}
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": ["wildfire", "irrecoverable carbon", "protected areas", "boosted regression trees", "CMIP6", "Chile"]
+}

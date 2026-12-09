@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the archived version on Zenodo."
+type: software
+title: 'fuego-carbono: code for "Where fire puts irrecoverable carbon at risk in central and southern Chile"'
+authors:
+  - family-names: Samaniego
+    given-names: Horacio
+    affiliation: "Instituto de Conservación, Biodiversidad y Territorio, Universidad Austral de Chile"
+  - family-names: Padilla
+    given-names: Robert
+    affiliation: "Universidad Austral de Chile; Geosoluciones Ambientales Limitada"
+  - family-names: Corcoran
+    given-names: Derek
+    affiliation: "Aarhus University"
+  - family-names: Marquet
+    given-names: Pablo A.
+    affiliation: "Pontificia Universidad Católica de Chile; Santa Fe Institute"
+repository-code: "https://github.com/horaciosamaniego/fuego-carbono"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-09
+keywords:
+  - wildfire
+  - irrecoverable carbon
+  - protected areas
+  - boosted regression trees
+  - CMIP6
+  - Chile

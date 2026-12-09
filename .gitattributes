@@ -1,0 +1,9 @@
+# Paths left out of release archives (git archive, GitHub's "Source code" zip/tar.gz,
+# and therefore the Zenodo record). They stay in the repository itself.
+# A pattern like "dir/" does not work here: use "/dir" and "/dir/**".
+/manuscript export-ignore
+/manuscript/** export-ignore
+
+# One-off scripts that edited the manuscript text (harmless if absent)
+/apply_*.py export-ignore
+/fix_*.py export-ignore
