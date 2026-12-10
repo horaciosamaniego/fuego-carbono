@@ -15,10 +15,10 @@ data/
 Wiley/
 *.bak*
 *.py
+!R/00_download_mcd64a1.py
+!R/fig_workflow.py
 *~
 manuscript/*.pdf
-fig_*
 # Kept out of the code repository
 manuscript/
 /fix_*
-/[0-9]*.py
