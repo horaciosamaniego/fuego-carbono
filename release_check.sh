@@ -24,6 +24,24 @@ for f in LICENSE CITATION.cff .zenodo.json README.md; do
   if git ls-files --error-unmatch "$f" >/dev/null 2>&1; then ok "$f committed"; else bad "$f missing or not committed"; fi
 done
 if python3 -m json.tool .zenodo.json >/dev/null 2>&1; then ok ".zenodo.json is valid JSON"; else bad ".zenodo.json is not valid JSON (Zenodo would reject the release)"; fi
+zj=$(python3 - <<'EOF' 2>&1
+import json, re
+m = json.load(open(".zenodo.json", encoding="utf-8"))
+probs = []
+for i, c in enumerate(m.get("creators", [])):
+    for k in c:
+        if k not in {"name", "affiliation", "orcid", "gnd", "type"}:
+            probs.append(f"creator {i + 1}: unknown key '{k}' (keys are lowercase: name, affiliation, orcid)")
+    o = c.get("orcid")
+    if o is not None and not re.fullmatch(r"\d{4}-\d{4}-\d{4}-\d{3}[\dX]", o):
+        probs.append(f"creator {i + 1}: ORCID '{o}' must look like 0000-0002-1825-0097, no spaces")
+lic = m.get("license")
+if isinstance(lic, str) and lic != lic.lower():
+    probs.append(f"license '{lic}' should be lowercase, e.g. 'mit'")
+print("\n".join(probs))
+EOF
+)
+if [ -z "$zj" ]; then ok ".zenodo.json fields look right"; else bad ".zenodo.json fields:"; echo "$zj" | sed 's/^/            /'; fi
 if git ls-files --error-unmatch renv.lock >/dev/null 2>&1; then ok "renv.lock committed"; else note "no renv.lock: run renv::snapshot() so package versions are archived"; fi
 
 echo "3. Size and data"

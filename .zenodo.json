@@ -5,7 +5,7 @@
   "creators": [
     {"name": "Samaniego, Horacio", "affiliation": "Laboratorio de Ecoinformática, Instituto de Conservación, Biodiversidad y Territorio, Universidad Austral de Chile","orcid": "0000-0002-2485-9827"},
     {"name": "Padilla, Robert", "affiliation": "Universidad Austral de Chile; Geosoluciones Ambientales Limitada"},
-    {"name": "Corcoran, Derek", "affiliation": "Aarhus University","orcid": " 0000-0002-0248-6230"},
+    {"name": "Corcoran, Derek", "affiliation": "Aarhus University","orcid": "0000-0002-0248-6230"},
     {"name": "Marquet, Pablo A.", "affiliation": "Pontificia Universidad Católica de Chile; Santa Fe Institute","orcid": "0000-0001-6369-9339"}
   ],
   "license": "mit",
